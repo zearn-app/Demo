@@ -111,7 +111,9 @@
     border: 2px dashed var(--accent);
     display: flex; align-items: center; justify-content: center;
     color: var(--muted); font-size: 0.9rem; text-align: center; padding: 0.5rem;
+    overflow: hidden;
   }
+  .photo-img { border: none; padding: 0; background: none; }
   .photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; }
   .caption { font-size: 1rem; line-height: 1.7; }
   .caption p { margin: 0 0 0.5rem; }
@@ -171,9 +173,8 @@
     </section>
 
     <section class="memory">
-      <div class="photo" role="img" aria-label="Photo 1">
-        <!-- Replace with: <img src="data:image/jpeg;base64,..." alt="Photo 1"> -->
-        img.jpeg
+      <div class="photo photo-img">
+        <img src="img.jpeg" alt="Photo 1">
       </div>
       <div class="caption">
         <p>Idhuku dha un photo keten.</p>
@@ -182,21 +183,13 @@
     </section>
 
     <section class="memory reverse">
-      <div class="photo" role="img" aria-label="Photo 2">
-        <!-- Replace with: <img src="data:image/jpeg;base64,..." alt="Photo 2"> -->
-        img2.jpeg
+      <div class="photo photo-img">
+        <img src="img2.jpeg" alt="Photo 2">
       </div>
       <div class="caption">
         <p>Idha photo epadi enta vendhuchunu nee yosika matta nu theriyum.</p>
         <p>Epadi kedaichuchu nu unaku already theriyum nu ennaku theriyum.</p>
       </div>
-    </section>
-
-    <section class="letter">
-      <p>Happy birthday, Yukesh!</p>
-      <p>May your day be filled with laughter, good food, and people who love you.</p>
-      <p>Thank you for being such a good friend. I hope this year brings you everything you wish for.</p>
-      <p>Have a great day and a even better year ahead! 🎉</p>
     </section>
 
     <div class="final">Maradhuradha nee schl ku varumbodhu chocolate vagitu va 🍫</div>

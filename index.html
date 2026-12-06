@@ -1,177 +1,242 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, Yukesh!</title>
+<style>
+  :root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --bg-1: #fff4e6;
+    --bg-2: #ffe3ec;
+    --card: rgba(255, 255, 255, 0.88);
+    --text: #3b2a3a;
+    --muted: #7a5f78;
+    --accent: #ff6b8b;
+    --accent-2: #ffb347;
+    --shadow: rgba(120, 60, 90, 0.18);
+    --photo-bg: #fbeef3;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg-1: #2a1d33;
+      --bg-2: #3d1f35;
+      --card: rgba(40, 28, 46, 0.9);
+      --text: #fbe9f2;
+      --muted: #d6b8cc;
+      --accent: #ff8fa6;
+      --accent-2: #ffc46b;
+      --shadow: rgba(0, 0, 0, 0.4);
+      --photo-bg: #3a2a40;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg-1: #2a1d33;
+    --bg-2: #3d1f35;
+    --card: rgba(40, 28, 46, 0.9);
+    --text: #fbe9f2;
+    --muted: #d6b8cc;
+    --accent: #ff8fa6;
+    --accent-2: #ffc46b;
+    --shadow: rgba(0, 0, 0, 0.4);
+    --photo-bg: #3a2a40;
+    color-scheme: dark;
+  }
 
-<title>Movie</title>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: var(--text);
+    background: linear-gradient(160deg, var(--bg-1), var(--bg-2));
+    display: flex;
+    justify-content: center;
+    padding: 1.25rem 1rem;
+    overflow-x: hidden;
+  }
 
-<h1>TAMIL MOVIES</h1>
+  .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+  .confetti span {
+    position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 3px;
+    opacity: 0.8; animation: fall linear infinite;
+  }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
 
-<h2>AADHI</h2>
+  main {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 640px;
+    background: var(--card);
+    border-radius: 24px;
+    box-shadow: 0 16px 40px var(--shadow);
+    padding: 2rem 1.5rem;
+  }
 
-<p>
+  header { text-align: center; }
+  .cake { font-size: 3.5rem; line-height: 1; }
+  h1 {
+    font-size: clamp(1.9rem, 6vw, 2.6rem);
+    margin: 0.2rem 0;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .tagline { font-size: 1.15rem; font-style: italic; color: var(--text); margin: 0.25rem 0 0.5rem; }
+  .date { color: var(--muted); font-weight: 600; margin: 0 0 1.5rem; }
 
-<b>The movie was directed by Ramana, with Trisha playing the female lead.
-The story follows Aathi, a young man who comes to Chennai to pursue his studies
-and live with his grandparents. As the story develops, Aathi discovers that his
-family has a painful and dangerous past. He learns about the enemies who were
-responsible for the death of his parents and decides to protect his family and
-fight against them. The movie combines action, romance, family emotions, revenge,
-and suspense. Vijay's character is shown as brave, caring, and determined to
-protect the people he loves. Trisha's Anjali, who becomes an important person in
-Aathi's life, also plays a major role. The film also has several action sequences,
-songs, and dance performances by Vijay. Vidyasagar composed the music for the
-movie. Overall, Aathi is a film that focuses on family relationships, courage,
-love, and the fight against enemies.
-</b>
-</p>
+  .letter { font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.5rem; }
+  .letter p { margin: 0 0 0.4rem; }
 
+  .memory {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-items: center;
+    margin: 1.75rem 0;
+    padding: 1rem;
+    border-radius: 18px;
+    background: rgba(255, 107, 139, 0.07);
+  }
+  @media (min-width: 520px) {
+    .memory { grid-template-columns: 1fr 1fr; }
+    .memory.reverse .photo { order: 2; }
+  }
+  .photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    background: var(--photo-bg);
+    border: 2px dashed var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 0.9rem; text-align: center; padding: 0.5rem;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; }
+  .caption { font-size: 1rem; line-height: 1.7; }
+  .caption p { margin: 0 0 0.5rem; }
 
-<h2>SHAJAHAN</h2>
+  .final {
+    text-align: center;
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--accent);
+    padding: 1rem;
+    border-radius: 16px;
+    background: rgba(255, 107, 139, 0.08);
+    margin-bottom: 1.25rem;
+  }
 
-<p>
-<i>
-A Tamil romantic drama film released in 2001, starring Vijay in the lead role
-and directed by Ravi. The movie focuses on the theme of love and the different
-emotions connected with relationships. Vijay plays the character of Raja, a man
-who helps people find their true love and acts as a guide for couples facing
-difficulties in their relationships. However, while helping others with their
-love lives, Raja himself experiences the pain and confusion of love. The story
-becomes emotional when he falls in love and realizes that love is not always
-simple or easy. The movie explores friendship, sacrifice, unrequited love, and
-the importance of understanding another person's feelings. The film also
-features Richa Pallod as the female lead, along with other supporting actors.
-The music was composed by Mani Sharma, and the songs became an important part
-of the movie's romantic atmosphere.
-</i>
-</p>
+  .wish {
+    min-height: 3.5rem;
+    font-size: 1.1rem; font-style: italic; text-align: center;
+    color: var(--text);
+    margin-bottom: 1rem;
+    transition: opacity 0.3s ease;
+  }
+  .btn-wrap { text-align: center; }
+  button {
+    font: inherit; font-weight: 600;
+    border: 0; border-radius: 999px;
+    padding: 0.8rem 1.6rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: #fff; cursor: pointer;
+    box-shadow: 0 6px 16px var(--shadow);
+  }
+  button:active { transform: scale(0.97); }
+  button:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
 
+  .sign { text-align: center; margin-top: 1.5rem; color: var(--muted); }
+  .sign strong { color: var(--text); }
+</style>
+</head>
+<body>
+  <div class="confetti" aria-hidden="true" id="confetti"></div>
 
-<h2>SACHIN</h2>
+  <main>
+    <header>
+      <div class="cake" aria-hidden="true">🎂</div>
+      <h1>Happy Birthday, Yukesh!</h1>
+      <p class="tagline">Wishing you a day as bright as your smile.</p>
+      <p class="date">7/12 · Celebrating you today</p>
+    </header>
 
-<p>
-<u>
-Sachin is a 2005 Tamil romantic comedy film directed by John Mahendran and
-starring Vijay in the lead role, alongside Genelia D'Souza and Bipasha Basu.
-The story follows Sachin, a cheerful and kind-hearted college student who
-develops feelings for a girl named Shalini. The film explores love, friendship,
-and youthful relationships in a light-hearted way. Vijay's charming performance,
-Genelia's lively portrayal, and the film's entertaining music contributed to
-its popularity among Tamil cinema audiences.
-</u>
-</p>
+    <section class="letter">
+      <p>Ennada indha pulaiku ivalo mula irukunu nenaikurai ya.</p>
+      <p>Konjam kuda illa.</p>
+      <p>Idhu ena anna pannuchu.</p>
+      <p>Edha pathiyum yosikadha happy ya iru epavum.</p>
+      <p>Na unna hate pannra mari naraiya time pesiruken.</p>
+      <p>Analum nee enta vendhu pesuva.</p>
+      <p>Avalodha vera edhum illa.</p>
+    </section>
 
+    <section class="memory">
+      <div class="photo" role="img" aria-label="Photo 1">
+        <!-- Replace with: <img src="data:image/jpeg;base64,..." alt="Photo 1"> -->
+        img.jpeg
+      </div>
+      <div class="caption">
+        <p>Idhuku dha un photo keten.</p>
+        <p>Adhuku nee over ra panna.</p>
+      </div>
+    </section>
 
-<h1>MALAYALAM</h1>
+    <section class="memory reverse">
+      <div class="photo" role="img" aria-label="Photo 2">
+        <!-- Replace with: <img src="data:image/jpeg;base64,..." alt="Photo 2"> -->
+        img2.jpeg
+      </div>
+      <div class="caption">
+        <p>Idha photo epadi enta vendhuchunu nee yosika matta nu theriyum.</p>
+        <p>Epadi kedaichuchu nu unaku already theriyum nu ennaku theriyum.</p>
+      </div>
+    </section>
 
-<h2>PREMALU</h2>
+    <section class="letter">
+      <p>Happy birthday, Yukesh!</p>
+      <p>May your day be filled with laughter, good food, and people who love you.</p>
+      <p>Thank you for being such a good friend. I hope this year brings you everything you wish for.</p>
+      <p>Have a great day and a even better year ahead! 🎉</p>
+    </section>
 
-<p>
-<b>
-A 2024 Malayalam-language romantic comedy directed by Girish A. D. and produced
-by Dileesh Pothan, Fahadh Faasil, and Syam Pushkaran. The film stars Naslen K.
-Gafoor, Mamitha Baiju, Sangeeth Prathap, Shyam Mohan, and Akhila Bhargavan in
-important roles. It follows Sachin, a young man who travels to Hyderabad with
-hopes of starting a new chapter in his life. There, he meets Reenu, an ambitious
-and confident young woman, and gradually falls in love with her. However, Reenu
-sees Sachin mainly as a friend, creating a humorous and emotionally relatable
-situation. Much of the film's charm comes from its natural conversations,
-youthful characters, friendship, and everyday situations rather than a
-complicated plot. The Hyderabad setting also plays an important role, giving the
-movie a fresh urban atmosphere.
-</b>
-</p>
+    <div class="final">Maradhuradha nee schl ku varumbodhu chocolate vagitu va 🍫</div>
 
+    <div class="wish" id="wish" aria-live="polite">Tap the button for a birthday wish!</div>
+    <div class="btn-wrap"><button id="btn" type="button">Show me another wish</button></div>
 
-<h2>BANGALORE DAYS</h2>
+    <p class="sign">With love,<br><strong>Your friend</strong> 💖</p>
+  </main>
 
-<p>
-<i>
-Bangalore Days is a popular Malayalam-language coming-of-age drama film
-directed by Anjali Menon and released in 2014. The film was produced by Anwar
-Rasheed and features a talented ensemble cast including Dulquer Salmaan, Nivin
-Pauly, Nazriya Nazim, Fahadh Faasil, Parvathy Thiruvothu, Isha Talwar, and
-Kalpana. The story revolves around three cousins—Krishnan P. P. (Kuttan),
-Arjun (Aju), and Divya—who share a close bond from childhood and later move to
-Bangalore, where they experience new relationships, challenges, and personal
-transformations. Divya, played by Nazriya Nazim, is an energetic young woman
-who dreams of experiencing an independent and exciting life in Bangalore.
-After her marriage to Das, played by Fahadh Faasil, she moves to the city and
-begins adjusting to her new life. Das is a successful businessman who has a
-complicated personality and prefers to maintain emotional distance.
-</i>
-</p>
+  <script>
+    const wishes = [
+      "May this year bring you big adventures and even bigger smiles.",
+      "Here's to good food, great company, and a day full of joy.",
+      "Wishing you success in everything you dream up this year!",
+      "May all your wishes come true, especially the sweet ones.",
+      "Stay as kind, funny, and wonderful as you are. Happy birthday!",
+      "Cheers to you, my friend. Let's make this year unforgettable!",
+      "You deserve every good thing coming your way. Enjoy your special day!"
+    ];
+    let last = -1;
+    const wishEl = document.getElementById("wish");
+    document.getElementById("btn").addEventListener("click", () => {
+      let i;
+      do { i = Math.floor(Math.random() * wishes.length); } while (i === last && wishes.length > 1);
+      last = i;
+      wishEl.style.opacity = 0;
+      setTimeout(() => { wishEl.textContent = wishes[i]; wishEl.style.opacity = 1; }, 250);
+    });
 
-
-<h2>KUMBALANGI NIGHTS</h2>
-
-<p>
-<u>
-A 2019 Malayalam-language drama film directed by Madhu C. Narayanan and written
-by Syam Pushkaran. The film stars Fahadh Faasil, Soubin Shahir, Shane Nigam,
-Sreenath Bhasi, Anna Ben, and Mathew Thomas. The story is set in the beautiful
-coastal village of Kumbalangi near Kochi and focuses on four brothers—Saji,
-Bonny, Bobby, and Franky—who live together in a troubled and dysfunctional
-family. Each brother has a different personality and struggles with loneliness,
-anger, relationships, and the difficulties of everyday life. The film mainly
-explores the complicated relationship between the brothers and how they slowly
-learn to care for and support one another.
-</u>
-</p>
-
-
-<h1>ENGLISH MOVIES</h1>
-
-<h2>THE BEAUTIFUL MIND</h2>
-
-<p>
-<b>
-A Beautiful Mind is a 2001 American biographical drama film directed by Ron
-Howard and starring Russell Crowe, Jennifer Connelly, Ed Harris, and Paul Bettany.
-The film is inspired by the life of John Nash, a brilliant mathematician who
-makes an important contribution to game theory while struggling with severe
-mental illness. The story begins with Nash as a young and ambitious student at
-Princeton University, where he searches for an original mathematical idea that
-will establish his reputation. His dedication eventually leads to a
-groundbreaking theory, bringing him academic recognition and professional
-success. However, Nash's life becomes increasingly complicated as he begins
-experiencing disturbing visions and believes that he is involved in a secret
-government mission. The film explores intelligence, love, determination, mental
-health, reality, and perseverance.
-</b>
-</p>
-
-
-<h2>THE NOTEBOOK</h2>
-
-<p>
-<i>
-A 2004 American romantic drama film directed by Nick Cassavetes and based on
-the novel by Nicholas Sparks. The film stars Ryan Gosling as Noah Calhoun and
-Rachel McAdams as Allie Hamilton. The story follows Noah and Allie, two young
-people from very different social backgrounds who fall deeply in love during
-the summer of 1940. Although their relationship is passionate, Allie's wealthy
-family does not approve of Noah, and the couple eventually separates. Years
-later, Allie becomes engaged to another man, while Noah continues to hold on to
-their memories and the love they shared. Their paths cross again, forcing Allie
-to confront her feelings and decide between the life she has built and the love
-she has never completely forgotten.
-</i>
-</p>
-
-
-<h2>AVATAR</h2>
-
-<p>
-<u>
-A 2009 science-fiction adventure film directed and written by James Cameron.
-The movie stars Sam Worthington as Jake Sully, Zoe Saldana as Neytiri, Sigourney
-Weaver as Dr. Grace Augustine, Stephen Lang as Colonel Miles Quaritch, and
-Michelle Rodriguez as Trudy Chacon. The story is set in the year 2154 on the
-beautiful alien moon Pandora, which is inhabited by a blue-skinned humanoid
-species called the Na'vi. Humans travel to Pandora to obtain a valuable mineral
-called unobtanium, which is important for Earth's energy needs. Jake Sully is a
-former Marine who becomes involved in the Avatar Program after his twin brother
-dies. The program allows humans to control genetically engineered Na'vi-human
-hybrids called Avatars.
-</u>
-</p>
-
+    const colors = ["#ff6b8b", "#ffb347", "#ffe066", "#8fd3f4", "#b8f2e6", "#c3a6ff"];
+    const box = document.getElementById("confetti");
+    for (let n = 0; n < 60; n++) {
+      const s = document.createElement("span");
+      s.style.left = Math.random() * 100 + "%";
+      s.style.background = colors[n % colors.length];
+      s.style.animationDuration = (4 + Math.random() * 6) + "s";
+      s.style.animationDelay = (-Math.random() * 10) + "s";
+      box.appendChild(s);
+    }
+  </script>
+</body>
 </html>
